@@ -1,0 +1,35 @@
+name: Publish v0.5 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'MST-SSO-android.apk'
+      - '.github/workflows/publish-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK
+        run: |
+          test -f MST-SSO-android.apk
+          file MST-SSO-android.apk
+          echo "604d6a9fa2eab9c6faaab266c540881b8c2f112e1f34bf7a37961ad2866a1832  MST-SSO-android.apk" | sha256sum -c -
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v0.5 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release v0.5 already exists"
+          else
+            gh release create v0.5 MST-SSO-android.apk \
+              --title "v0.5" \
+              --notes "MST – SSO Android APK by MorgenSegen Technologies Pvt Ltd." \
+              --repo ${{ github.repository }}
+          fi
