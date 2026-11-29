@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'MST-SSO-android.apk'
+      - 'MST-SSO-android.apk.b64'
       - '.github/workflows/publish-release.yml'
 
 permissions:
@@ -16,11 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify APK
+      - name: Decode and verify APK
         run: |
-          test -f MST-SSO-android.apk
+          base64 -d MST-SSO-android.apk.b64 > MST-SSO-android.apk
           file MST-SSO-android.apk
           echo "604d6a9fa2eab9c6faaab266c540881b8c2f112e1f34bf7a37961ad2866a1832  MST-SSO-android.apk" | sha256sum -c -
+          ls -l MST-SSO-android.apk
       - name: Create release if missing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
