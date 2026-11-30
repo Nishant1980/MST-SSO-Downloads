@@ -1,0 +1,32 @@
+name: Publish Asset Custody v1.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view asset-custody-v1.0 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release asset-custody-v1.0 already exists"
+            exit 0
+          fi
+          gh release create asset-custody-v1.0 MST-Asset-Custody.html \
+            --title "MST Asset Custody v1.0" \
+            --notes "$(cat <<'NOTES'
+MST Asset Custody v1.0 by MorgenSegen Technologies Pvt Ltd.
+
+Free download • 24-hour free trial • app locks after trial until licensed.
+
+See https://morgensegentechnologies.com/pricing-refund-policy/
+NOTES
+)" \
+            --repo ${{ github.repository }}
