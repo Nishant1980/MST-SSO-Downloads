@@ -1,0 +1,40 @@
+name: Publish UPI QR v1.0
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'MorgenSegen-UPI-QR.png.b64'
+      - '.github/workflows/publish-upi-qr.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and verify PNG
+        run: |
+          base64 -d MorgenSegen-UPI-QR.png.b64 > MorgenSegen-UPI-QR.png
+          file MorgenSegen-UPI-QR.png
+          echo "8f9074cc27576ad647a1cfb1b93dbdf527e9667d8372d71a51a7fba5fe32bce5  MorgenSegen-UPI-QR.png" | sha256sum -c -
+          ls -l MorgenSegen-UPI-QR.png
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view upi-qr-v1.0 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release upi-qr-v1.0 already exists"
+            exit 0
+          fi
+          gh release create upi-qr-v1.0 MorgenSegen-UPI-QR.png \
+            --title "MorgenSegen UPI payment QR" \
+            --notes "MorgenSegen Technologies UPI payment QR.
+
+          MST – SSO Basic (3 devices) – ₹149 (incl. GST). Scan with any UPI app.
+
+          Pay via UPI, then email the UTR + screenshot to nishantshandilya060@gmail.com" \
+            --repo ${{ github.repository }}
