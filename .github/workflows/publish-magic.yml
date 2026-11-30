@@ -1,7 +1,11 @@
 name: Publish Nishant's Magic v1.0
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-magic.yml'
 
 permissions:
   contents: write
