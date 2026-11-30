@@ -1,4 +1,4 @@
-name: Publish Asset Custody v1.0.1
+name: Publish Asset Custody v1.0.2
 
 on:
   workflow_dispatch: {}
@@ -20,23 +20,24 @@ jobs:
         run: |
           base64 -d MST-Asset-Custody.html.b64 > MST-Asset-Custody.html
           file MST-Asset-Custody.html
-          echo "2a75492f44d8bdc503a27d62f5f601a7a15cd44ad6c7137baa4957c2ed9bf3e6  MST-Asset-Custody.html" | sha256sum -c -
+          echo "11def2e3440a1be4638f3c5b78d69200d6b4bddba23909f9b7aeb5d074f43c76  MST-Asset-Custody.html" | sha256sum -c -
           ls -l MST-Asset-Custody.html
       - name: Create release if missing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view asset-custody-v1.0.1 --repo ${{ github.repository }} >/dev/null 2>&1; then
-            echo "Release asset-custody-v1.0.1 already exists"
+          if gh release view asset-custody-v1.0.2 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release asset-custody-v1.0.2 already exists"
             exit 0
           fi
-          gh release create asset-custody-v1.0.1 MST-Asset-Custody.html \
-            --title "MST Asset Custody v1.0.1" \
-            --notes "MST Asset Custody v1.0.1 by MorgenSegen Technologies Pvt Ltd.
+          gh release create asset-custody-v1.0.2 MST-Asset-Custody.html \
+            --title "MST Asset Custody v1.0.2" \
+            --notes "MST Asset Custody v1.0.2 by MorgenSegen Technologies Pvt Ltd.
 
           Free download • 24-hour free trial • app locks after trial until licensed.
 
-          See https://morgensegentechnologies.com/pricing-refund-policy/
+          Pay via UPI, then email the UTR + screenshot to nishantshandilya060@gmail.com
+          UPI QR: https://github.com/Nishant1980/MST-SSO-Downloads/releases/download/upi-qr-v1.0/MorgenSegen-UPI-QR.png
 
-          Use this v1.0.1 build. The earlier asset-custody-v1.0 file had HTML-entity corruption and should not be used." \
+          See https://morgensegentechnologies.com/pricing-refund-policy/" \
             --repo ${{ github.repository }}
