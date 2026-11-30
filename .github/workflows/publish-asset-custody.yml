@@ -1,7 +1,12 @@
 name: Publish Asset Custody v1.0
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'MST-Asset-Custody.html'
+      - '.github/workflows/publish-asset-custody.yml'
 
 permissions:
   contents: write
