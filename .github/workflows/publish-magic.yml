@@ -1,0 +1,38 @@
+name: Publish Nishant's Magic v1.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download existing public release asset
+        run: |
+          curl -L --fail --retry 5 -o NishantsMagic.exe \
+            "https://github.com/Nishant1980/NishantsMagic/releases/download/v1.0/NishantsMagic.exe"
+          file NishantsMagic.exe
+          echo "56c95ca0874ef9950904b21ee030c71b0edbe8f2a2c09c4ca613c5cdd5382ee8  NishantsMagic.exe" | sha256sum -c -
+          ls -l NishantsMagic.exe
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view magic-v1.0 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release magic-v1.0 already exists"
+            exit 0
+          fi
+          gh release create magic-v1.0 NishantsMagic.exe \
+            --title "Nishant's Magic v1.0" \
+            --notes "$(cat <<'NOTES'
+Nishant's Magic v1.0 by MorgenSegen Technologies Pvt Ltd.
+
+Free download • 24-hour free trial • app locks after trial until licensed.
+
+See https://morgensegentechnologies.com/pricing-refund-policy/
+NOTES
+)" \
+            --repo ${{ github.repository }}
