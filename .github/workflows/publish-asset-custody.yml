@@ -1,11 +1,11 @@
-name: Publish Asset Custody v1.0
+name: Publish Asset Custody v1.0.1
 
 on:
   workflow_dispatch: {}
   push:
     branches: [main]
     paths:
-      - 'MST-Asset-Custody.html'
+      - 'MST-Asset-Custody.html.b64'
       - '.github/workflows/publish-asset-custody.yml'
 
 permissions:
@@ -16,19 +16,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decode and verify HTML
+        run: |
+          base64 -d MST-Asset-Custody.html.b64 > MST-Asset-Custody.html
+          file MST-Asset-Custody.html
+          echo "2a75492f44d8bdc503a27d62f5f601a7a15cd44ad6c7137baa4957c2ed9bf3e6  MST-Asset-Custody.html" | sha256sum -c -
+          ls -l MST-Asset-Custody.html
       - name: Create release if missing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view asset-custody-v1.0 --repo ${{ github.repository }} >/dev/null 2>&1; then
-            echo "Release asset-custody-v1.0 already exists"
+          if gh release view asset-custody-v1.0.1 --repo ${{ github.repository }} >/dev/null 2>&1; then
+            echo "Release asset-custody-v1.0.1 already exists"
             exit 0
           fi
-          gh release create asset-custody-v1.0 MST-Asset-Custody.html \
-            --title "MST Asset Custody v1.0" \
-            --notes "MST Asset Custody v1.0 by MorgenSegen Technologies Pvt Ltd.
+          gh release create asset-custody-v1.0.1 MST-Asset-Custody.html \
+            --title "MST Asset Custody v1.0.1" \
+            --notes "MST Asset Custody v1.0.1 by MorgenSegen Technologies Pvt Ltd.
 
           Free download • 24-hour free trial • app locks after trial until licensed.
 
-          See https://morgensegentechnologies.com/pricing-refund-policy/" \
+          See https://morgensegentechnologies.com/pricing-refund-policy/
+
+          Use this v1.0.1 build. The earlier asset-custody-v1.0 file had HTML-entity corruption and should not be used." \
             --repo ${{ github.repository }}
