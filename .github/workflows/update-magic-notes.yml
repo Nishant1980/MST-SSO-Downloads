@@ -1,0 +1,30 @@
+name: Update Magic v1.0 release notes
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-magic-notes.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Edit magic-v1.0 release notes only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit magic-v1.0 \
+            --notes "Nishant's Magic v1.0 by MorgenSegen Technologies Pvt Ltd.
+
+          Free download • 24-hour free trial • app locks after trial until licensed.
+
+          Pay via UPI, then email the UTR + screenshot to nishantshandilya060@gmail.com
+          UPI QR: https://github.com/Nishant1980/MST-SSO-Downloads/releases/download/upi-qr-v1.0/MorgenSegen-UPI-QR.png
+
+          See https://morgensegentechnologies.com/pricing-refund-policy/" \
+            --repo ${{ github.repository }}
