@@ -26,12 +26,9 @@ jobs:
           fi
           gh release create asset-custody-v1.0 MST-Asset-Custody.html \
             --title "MST Asset Custody v1.0" \
-            --notes "$(cat <<'NOTES'
-MST Asset Custody v1.0 by MorgenSegen Technologies Pvt Ltd.
+            --notes "MST Asset Custody v1.0 by MorgenSegen Technologies Pvt Ltd.
 
-Free download • 24-hour free trial • app locks after trial until licensed.
+          Free download • 24-hour free trial • app locks after trial until licensed.
 
-See https://morgensegentechnologies.com/pricing-refund-policy/
-NOTES
-)" \
+          See https://morgensegentechnologies.com/pricing-refund-policy/" \
             --repo ${{ github.repository }}
